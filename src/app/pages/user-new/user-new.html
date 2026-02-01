@@ -1,0 +1,24 @@
+<div class="form-container">
+  <h2>Create New User</h2>
+
+  <label for="name">
+    Name
+    <input
+      [(ngModel)]="newUser.name"
+      id="name"
+      type="text"
+      placeholder="Enter your name"
+      required
+    />
+  </label>
+
+  <label for="age">
+    Age
+    <input [(ngModel)]="newUser.age" id="age" type="number" placeholder="Enter your age" required />
+  </label>
+
+  <div class="button-group">
+    <button (click)="createUser()" [disabled]="!isFormValid()">Create User</button>
+    <button (click)="return()">Cancel</button>
+  </div>
+</div>

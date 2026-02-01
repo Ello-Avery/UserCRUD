@@ -1,0 +1,16 @@
+<button routerLink="/users/new">Add User</button>
+
+<div class="user-container">
+  @for (user of usersList; track user.id) {
+    <div class="user-card">
+      <h2>{{ user.name }}</h2>
+      <p>{{ user.age }}</p>
+      <button class="editBtn" [routerLink]="['/users', user.id, 'edit']">Edit User</button>
+      <button class="deleteBtn" (click)="deleteUser(user.id)">Delete User</button>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <p>Add users to see them here</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,30 @@
+<div class="form-container">
+  <h2>Edit User</h2>
+
+  <label for="name">
+    Name
+    <input
+      [(ngModel)]="editUser.name"
+      id="name"
+      type="text"
+      placeholder="Enter your name"
+      required
+    />
+  </label>
+
+  <label for="age">
+    Age
+    <input
+      [(ngModel)]="editUser.age"
+      id="age"
+      type="number"
+      placeholder="Enter your age"
+      required
+    />
+  </label>
+
+  <div class="button-group">
+    <button (click)="updateUser()" [disabled]="!isFormValid()">Save Changes</button>
+    <button (click)="return()">Cancel</button>
+  </div>
+</div>
